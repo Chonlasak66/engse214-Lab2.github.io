@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Injection Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #595858;
+            padding: 50px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #dfdddd71;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            margin-right: 4%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:last-child {
+            margin-right: 0;
+            background-color: #2ecc71;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d35400;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 SQL Injection Demo</h1>
+
+        <form id="loginForm">
+            <label for="username">ชื่อผู้ใช้:</label>
+            <input type="text" id="username" required>
+
+            <label for="password">รหัสผ่าน:</label>
+            <input type="password" id="password" required>
+
+            <div style="display: flex; justify-content: space-between;">
+                <button type="button" onclick="login('vulnerable')">ช่องโหว่</button>
+                <button type="button" onclick="login('secure')">ปลอดภัย</button>
+            </div>
+        </form>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function login(mode) {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            fetch(`/login-${mode}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("result").innerText = data;
+            })
+            .catch(error => {
+                document.getElementById("result").innerText = 'เกิดข้อผิดพลาด';
+                console.error(error);
+            });
+        }
+    </script>
+</body>
+</html>
